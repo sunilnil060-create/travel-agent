@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Destinations & Places in Bhutan — Ridge & Valley</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --black:#0a0a0a; --black-2:#111111; --black-3:#1a1a1a; --dark:#222222;
+      --mid:#555555; --muted:#888888; --light:#cccccc; --border:#e8e8e8;
+      --off-white:#f5f5f5; --white:#ffffff; --accent:#c0392b;
+      --r:8px; --r-lg:16px; --r-xl:24px;
+      --shadow:0 20px 60px rgba(0,0,0,0.12); --shadow-sm:0 4px 20px rgba(0,0,0,0.07);
+      --t:0.3s cubic-bezier(0.4,0,0.2,1);
+      --ff-display:'Playfair Display',Georgia,serif;
+      --ff-body:'Outfit',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--ff-body);background:var(--white);color:var(--black);line-height:1.7;overflow-x:hidden}
+    a{text-decoration:none;color:inherit} ul{list-style:none}
+    button{cursor:pointer;border:none;background:none;font-family:inherit}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+
+    /* ── HEADER ── */
+    #header{position:fixed;top:0;left:0;right:0;z-index:900;padding:16px 0;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(0,0,0,0.06);transition:var(--t)}
+    #header.scrolled{padding:12px 0;box-shadow:0 4px 28px rgba(0,0,0,0.09)}
+    .hdr-inner{max-width:1160px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:40px}
+    .logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .logo-mark{font-family:var(--ff-display);font-size:1.3rem;font-weight:700;color:var(--white);width:40px;height:40px;background:var(--black);display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0}
+    .logo-mark em{font-style:italic;font-weight:400;font-size:1rem}
+    .logo-text{display:flex;flex-direction:column;line-height:1}
+    .logo-name{font-family:var(--ff-display);font-size:1.1rem;font-weight:500;color:var(--black)}
+    .logo-tag{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+    .nav{display:flex;align-items:center;gap:36px;margin:0 auto}
+    .nav-a{font-size:0.82rem;font-weight:400;letter-spacing:0.04em;color:var(--mid);position:relative;transition:color 0.25s}
+    .nav-a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--black);transition:width 0.3s}
+    .nav-a:hover,.nav-a.active{color:var(--black)}
+    .nav-a:hover::after,.nav-a.active::after{width:100%}
+    .nav-a.active{font-weight:600}
+    .hdr-btn{padding:9px 22px;background:var(--black);color:var(--white);font-size:0.8rem;font-weight:600;border-radius:var(--r);border:1.5px solid var(--black);transition:var(--t);flex-shrink:0}
+    .hdr-btn:hover{background:var(--dark)}
+    .burger{display:none;flex-direction:column;gap:5px;padding:4px}
+    .burger span{display:block;width:22px;height:1.5px;background:var(--black);border-radius:2px;transition:var(--t)}
+    .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+    /* ── MOBILE NAV ── */
+    .mob-overlay{display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,0.5)}
+    .mob-overlay.open{display:flex;justify-content:flex-end}
+    .mob-nav{width:min(300px,88vw);background:var(--white);height:100%;padding:32px 28px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:-10px 0 40px rgba(0,0,0,0.1)}
+    .mob-overlay.open .mob-nav{transform:translateX(0)}
+    .mob-close{align-self:flex-end;width:36px;height:36px;border-radius:50%;background:var(--off-white);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:0.9rem;margin-bottom:32px}
+    .mob-logo{font-family:var(--ff-display);font-size:1.5rem;color:var(--black);margin-bottom:32px}
+    .mob-links{display:flex;flex-direction:column;flex:1}
+    .mob-links a{padding:14px 0;border-bottom:1px solid var(--border);color:var(--mid);font-size:0.97rem;transition:color 0.25s}
+    .mob-links a:hover{color:var(--black)}
+    .mob-cta{display:block;margin-top:24px;padding:13px 20px;background:var(--black);color:var(--white);font-size:0.9rem;font-weight:600;border-radius:var(--r);text-align:center}
+
+    /* ── PAGE HERO ── */
+    .page-hero{background:var(--black);padding:130px 0 70px;position:relative;overflow:hidden}
+    .page-hero::before{content:'';position:absolute;inset:0;background:url('images/Paro.jpg') center/cover no-repeat;opacity:0.18}
+    .ph-inner{position:relative;z-index:2;text-align:center}
+    .ph-eyebrow{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:14px;display:block}
+    .ph-title{font-family:var(--ff-display);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:400;color:var(--white);line-height:1.1;margin-bottom:16px}
+    .ph-title em{font-style:italic;color:rgba(255,255,255,0.65)}
+    .ph-desc{color:rgba(255,255,255,0.5);font-size:0.92rem;max-width:580px;margin:0 auto;line-height:1.75}
+    .ph-desc strong{color:rgba(255,255,255,0.8)}
+    .ph-desc a{color:rgba(255,255,255,0.75);border-bottom:1px solid rgba(255,255,255,0.3);transition:color 0.2s}
+    .ph-desc a:hover{color:var(--white)}
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb{background:var(--off-white);padding:13px 0;border-bottom:1px solid var(--border)}
+    .bc-inner{display:flex;align-items:center;gap:8px;font-size:0.77rem;color:var(--muted)}
+    .bc-inner a{color:var(--muted);transition:color 0.2s}
+    .bc-inner a:hover{color:var(--black)}
+    .bc-inner i{font-size:0.58rem}
+    .bc-inner span{color:var(--black);font-weight:500}
+
+    /* ── DESTINATIONS GRID ── */
+    .dest-section{padding:72px 0 80px;background:var(--white)}
+    .ds-head{text-align:center;margin-bottom:48px}
+    .sec-label{display:block;font-size:0.68rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .sec-title{font-family:var(--ff-display);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:400;color:var(--black);margin-bottom:10px}
+    .sec-title em{font-style:italic}
+    .sec-desc{color:var(--muted);font-size:0.92rem;max-width:540px;margin:0 auto}
+    .sec-desc a{color:var(--black);font-weight:600;border-bottom:1px solid var(--border)}
+    .sec-desc a:hover{border-color:var(--black)}
+
+    .dg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+
+    .dc{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:var(--t);cursor:pointer;display:flex;flex-direction:column}
+    .dc:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent}
+    .dc-img{position:relative;height:230px;overflow:hidden;background:var(--off-white)}
+    .dc-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;filter:grayscale(15%)}
+    .dc:hover .dc-img img{transform:scale(1.07);filter:grayscale(0%)}
+    .dc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 55%)}
+    .dc-region{position:absolute;top:12px;left:12px;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:rgba(0,0,0,0.52);color:rgba(255,255,255,0.8);backdrop-filter:blur(4px)}
+    .dc-num{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.12);backdrop-filter:blur(6px);color:rgba(255,255,255,0.65);font-size:0.68rem;font-weight:600;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.2)}
+    .dc-name{position:absolute;bottom:0;left:0;right:0;padding:12px 16px}
+    .dc-name h3{font-family:var(--ff-display);font-size:1.3rem;color:var(--white);font-weight:500;line-height:1.2}
+    .dc-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+    .dc-desc{font-size:0.83rem;color:var(--mid);line-height:1.6;margin-bottom:14px;flex:1}
+    .dc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);gap:8px}
+    .dc-tags{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+    .dc-tag{font-size:0.6rem;padding:3px 8px;background:var(--off-white);color:var(--dark);border-radius:999px;font-weight:500}
+    .dc-btn{padding:8px 16px;font-size:0.75rem;font-weight:600;background:var(--black);color:var(--white);border-radius:var(--r);border:1.5px solid var(--black);transition:var(--t);white-space:nowrap;flex-shrink:0}
+    .dc-btn:hover{background:transparent;color:var(--black)}
+
+    /* ── MODAL ── */
+    .modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.72);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:var(--t)}
+    .modal-overlay.open{opacity:1;visibility:visible}
+    .modal-box{background:var(--white);border-radius:var(--r-xl);max-width:700px;width:100%;max-height:92vh;overflow-y:auto;position:relative;transform:scale(0.94) translateY(20px);transition:var(--t)}
+    .modal-overlay.open .modal-box{transform:scale(1) translateY(0)}
+    .modal-close{position:absolute;top:14px;right:14px;z-index:10;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,0.5);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.85rem;transition:var(--t)}
+    .modal-close:hover{background:var(--black)}
+    .m-hero{height:280px;overflow:hidden;border-radius:var(--r-xl) var(--r-xl) 0 0;position:relative;background:var(--off-white)}
+    .m-hero img{width:100%;height:100%;object-fit:cover}
+    .m-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 55%)}
+    .m-hero-title{position:absolute;bottom:0;left:0;right:0;padding:22px 28px}
+    .m-hero-title p{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px}
+    .m-hero-title h2{font-family:var(--ff-display);font-size:2.1rem;color:var(--white);font-weight:500}
+    .m-body{padding:28px}
+    .m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+    .m-stat{background:var(--off-white);padding:12px 14px;border-radius:var(--r)}
+    .m-stat span{font-size:0.58rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);display:block;margin-bottom:3px}
+    .m-stat strong{font-size:0.9rem;color:var(--black)}
+    .m-sec{font-family:var(--ff-display);font-size:1.1rem;font-weight:500;color:var(--black);margin-bottom:10px;margin-top:20px}
+    .m-desc{font-size:0.87rem;color:var(--mid);line-height:1.75}
+    .m-attrs{display:flex;flex-direction:column;gap:7px;margin:12px 0 18px}
+    .m-attr{display:flex;align-items:flex-start;gap:10px;font-size:0.83rem;color:var(--dark)}
+    .m-attr i{color:var(--accent);font-size:0.65rem;margin-top:5px;flex-shrink:0}
+    .m-cta{display:flex;gap:10px;margin-top:22px}
+    .btn-bk{flex:1;padding:13px 20px;background:var(--black);color:var(--white);font-size:0.86rem;font-weight:600;border-radius:var(--r);text-align:center;border:2px solid var(--black);transition:var(--t);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btn-bk:hover{background:transparent;color:var(--black)}
+    .btn-cl{flex:1;padding:13px 20px;background:transparent;color:var(--black);font-size:0.86rem;font-weight:500;border-radius:var(--r);text-align:center;border:1.5px solid var(--border);transition:var(--t);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+    .btn-cl:hover{border-color:var(--black)}
+
+    /* ── FOOTER ── */
+    .footer{background:var(--black-2);padding:64px 0 0}
+    .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.06)}
+    .footer-logo{font-family:var(--ff-display);font-size:1.4rem;color:var(--white);display:block;margin-bottom:12px}
+    .ft-brand p{color:rgba(255,255,255,0.3);font-size:0.8rem;line-height:1.7;max-width:260px;margin-bottom:20px}
+    .ft-socials{display:flex;gap:8px}
+    .ft-socials a{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:rgba(255,255,255,0.3);transition:var(--t)}
+    .ft-socials a:hover{background:var(--white);color:var(--black)}
+    .ft-col h5{color:var(--white);font-size:0.82rem;font-weight:600;margin-bottom:16px;letter-spacing:0.04em}
+    .ft-col ul{display:flex;flex-direction:column;gap:10px}
+    .ft-col ul a{color:rgba(255,255,255,0.3);font-size:0.8rem;transition:color 0.25s}
+    .ft-col ul a:hover{color:rgba(255,255,255,0.7)}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:20px 0;flex-wrap:wrap;gap:10px}
+    .footer-bottom p{color:rgba(255,255,255,0.2);font-size:0.75rem}
+    .fb-links{display:flex;gap:20px}
+    .fb-links a{color:rgba(255,255,255,0.2);font-size:0.75rem;transition:color 0.25s}
+    .fb-links a:hover{color:rgba(255,255,255,0.6)}
+
+    .btt{position:fixed;bottom:28px;right:28px;z-index:400;width:44px;height:44px;border-radius:50%;background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.85rem;box-shadow:0 4px 16px rgba(0,0,0,0.2);opacity:0;visibility:hidden;transform:translateY(10px);transition:var(--t)}
+    .btt.show{opacity:1;visibility:visible;transform:translateY(0)}
+    .btt:hover{background:var(--dark)}
+
+    .fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+    .fade-in.visible{opacity:1;transform:translateY(0)}
+
+    @media(max-width:1100px){.dg{grid-template-columns:repeat(2,1fr)}.footer-top{grid-template-columns:1fr 1fr;gap:32px}}
+    @media(max-width:768px){.nav,.hdr-btn{display:none}.burger{display:flex}.wrap{padding:0 20px}.dg{grid-template-columns:1fr}.m-stats{grid-template-columns:1fr 1fr}.footer-top{grid-template-columns:1fr;gap:28px}.footer-bottom{flex-direction:column;text-align:center}}
+    @media(max-width:520px){.m-stats{grid-template-columns:1fr}.m-cta{flex-direction:column}}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="hdr-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">R<em>&</em>V</span>
+      <div class="logo-text">
+        <span class="logo-name">Ridge & Valley</span>
+        <span class="logo-tag">Bhutan Travel</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-a">Home</a>
+      <a href="tour.html" class="nav-a">Tours</a>
+      <a href="destinations.html" class="nav-a active">Places</a>
+      <a href="index.html#cars" class="nav-a">Car Hire</a>
+      <a href="index.html#services" class="nav-a">Services</a>
+      <a href="index.html#contact" class="nav-a">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px;flex-shrink:0">
+      <a href="index.html#contact" class="hdr-btn">Plan My Trip</a>
+      <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mob-overlay" id="mobOverlay">
+  <div class="mob-nav" id="mobNav">
+    <button class="mob-close" id="mobClose"><i class="fa-solid fa-xmark"></i></button>
+    <div class="mob-logo">Ridge & Valley</div>
+    <nav class="mob-links">
+      <a href="index.html">Home</a>
+      <a href="tour.html">Tours</a>
+      <a href="destinations.html">Places</a>
+      <a href="index.html#cars">Car Hire</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="index.html#contact" class="mob-cta">Plan My Trip →</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="wrap ph-inner">
+    <span class="ph-eyebrow">The Kingdom · 20 Dzongkhags</span>
+    <h1 class="ph-title">Destinations &amp; <em>Places</em> in Bhutan</h1>
+    <p class="ph-desc">
+      Bhutan is divided into 20 districts known as <strong>Dzongkhags</strong>, popular ones among tourists being
+      <a href="#" onclick="openM(1);return false">Paro</a>,
+      <a href="#" onclick="openM(2);return false">Thimphu</a>,
+      <a href="#" onclick="openM(5);return false">Punakha</a> and
+      <a href="#" onclick="openM(11);return false">Bumthang</a>.
+      Regardless, each place offers its own unique experience to the traveler visiting Bhutan.
+    </p>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="wrap">
+    <div class="bc-inner">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span>Destinations</span>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATIONS GRID -->
+<section class="dest-section">
+  <div class="wrap">
+    <div class="ds-head">
+      <span class="sec-label">Sacred Places</span>
+      <h2 class="sec-title">Explore Bhutan's <em>Destinations</em></h2>
+      <p class="sec-desc">From <a href="#" onclick="openM(1);return false">Paro's Tiger's Nest</a> to <a href="#" onclick="openM(11);return false">Bumthang's ancient temples</a> — every corner holds wonder.</p>
+    </div>
+    <div class="dg" id="dg"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="ft-brand">
+        <a href="index.html" class="footer-logo">Ridge & Valley</a>
+        <p>Bhutan's trusted private tour and car service. Explore the Kingdom of Happiness with local expertise and genuine care.</p>
+        <div class="ft-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#"><i class="fa-brands fa-tripadvisor"></i></a>
+        </div>
+      </div>
+      <div class="ft-col"><h5>Discover</h5>
+        <ul><li><a href="tour.html">Tour Packages</a></li><li><a href="destinations.html">All Destinations</a></li><li><a href="index.html#cars">Car Hire</a></li><li><a href="index.html#services">Services</a></li></ul>
+      </div>
+      <div class="ft-col"><h5>Top Destinations</h5>
+        <ul>
+          <li><a href="#" onclick="openM(1);return false">Paro</a></li>
+          <li><a href="#" onclick="openM(2);return false">Thimphu</a></li>
+          <li><a href="#" onclick="openM(5);return false">Punakha</a></li>
+          <li><a href="#" onclick="openM(11);return false">Bumthang</a></li>
+          <li><a href="#" onclick="openM(6);return false">Phobjikha Valley</a></li>
+        </ul>
+      </div>
+      <div class="ft-col"><h5>Travel Info</h5>
+        <ul><li><a href="#">Bhutan Visa Guide</a></li><li><a href="#">Best Time to Visit</a></li><li><a href="#">Festival Calendar</a></li><li><a href="#">FAQ</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Ridge & Valley. Licensed by Tourism Council of Bhutan.</p>
+      <div class="fb-links"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="btt" id="btt"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="mo">
+  <div class="modal-box">
+    <button class="modal-close" id="mc"><i class="fa-solid fa-xmark"></i></button>
+    <div id="mb"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const D=[
+  {id:0,name:'Haa',dzong:'Haa Dzong',region:'Western Bhutan',alt:'2,670 m',area:'1,706 km²',best:'May – October',img:'images/Haa.jpg',tags:['Remote','Trekking','Sacred Mountains'],intro:'Two hours drive toward the southwest of Paro valley lies a tiny isolated district of Haa. Only opened to tourists in 2002, Haa offers pristine mountain scenery, ancient temples, and a rare glimpse of unspoiled Bhutanese valley life.',desc:'Framed by three sacred mountains known as Meri Phuensum, the Haa valley remains one of Bhutan\'s most pristine destinations. The White and Black temples — Lhakhang Karpo and Lhakhang Nagpo — hold deep spiritual significance. The Haa Summer Festival celebrates nomadic culture with archery, folk dances, and yak riding. The dramatic Chele La Pass at 3,988m connects Haa to Paro with panoramic Himalayan views.',attrs:['Lhakhang Karpo (White Temple)','Lhakhang Nagpo (Black Temple)','Chele La Pass — 3,988 m','Haa Summer Festival','Wangchuk Lo Dzong','Traditional Nomadic Villages']},
+  {id:1,name:'Paro',dzong:'Rinpung Dzong',region:'Western Bhutan',alt:'2,200 m',area:'1,293 km²',best:'Mar – May · Sep – Nov',img:'images/Paro copy.jpg',tags:["Tiger's Nest",'Cultural','Most Visited'],intro:"Beautifully painted traditional houses, lush rice paddies, and the legendary Tiger's Nest Monastery — Paro is Bhutan's most iconic and visited valley, home to the country's only international airport.",desc:"Paro hosts the legendary Taktsang Monastery, clinging to a sheer cliff 900 meters above the valley floor. The 7th-century Kyichu Lhakhang is one of the oldest temples in Bhutan, believed to have been built by Tibetan emperor Songtsen Gampo. The Rinpung Dzong — 'fortress on a heap of jewels' — stands as a magnificent example of Bhutanese architecture and hosts the spectacular Paro Tshechu festival every spring.",attrs:["Taktsang Monastery (Tiger's Nest)",'Rinpung Dzong','Kyichu Lhakhang (7th century)','National Museum of Bhutan','Drukgyel Dzong Ruins','Paro Tshechu Festival','Ugyen Pelri Palace']},
+  {id:2,name:'Thimphu',dzong:'Tashichho Dzong',region:'Western Bhutan',alt:'2,334 m',area:'1,026 km²',best:'Year-round',img:'images/Thimpu.avif',tags:['Capital City','Culture','Markets'],intro:"Probably the only capital city in the world without traffic lights, Thimphu is a fascinating blend of modernity and deep-rooted Bhutanese tradition — home to the Royal Family and the seat of government.",desc:"Thimphu's imposing Tashichho Dzong serves as the seat of the Royal Government along the Wang Chhu river. The 51-meter golden Buddha Dordenma statue offers panoramic views across the valley. The National Memorial Chorten, built in honour of the third king, is a vibrant hub of daily devotion for locals. The Thimphu Weekend Market along the river is a must for fresh produce, local crafts, and street food.",attrs:['Tashichho Dzong','Buddha Dordenma Statue (51 m)','National Memorial Chorten','Thimphu Weekend Market','Folk Heritage Museum','Motithang Takin Preserve','Thimphu Tshechu Festival']},
+  {id:3,name:'Chukha',dzong:'Chukha Dzong',region:'Western Bhutan',alt:'600 m',area:'1,879 km²',best:'October – March',img:'images/chhukha.jpg',tags:['Commercial Hub','Hydropower','Border Town'],intro:"Chukha is the economic gateway of Bhutan, home to the country's first major hydropower plant and the thriving commercial border hub of Phuntsholing on the Indian border.",desc:"Chukha sits between the commercial hub Phuntsholing and the capital Thimphu. The Chukha Hydropower Plant was the first in Bhutan and remains central to the country's energy economy. Phuntsholing is the most important overland entry point into Bhutan and a major commercial center. The Karbandi Monastery overlooks the town from a hilltop, offering sweeping views into the Indian plains.",attrs:['Phuntsholing Town & Border Gate','Chukha Hydropower Dam','Karbandi Monastery','Crocodile Breeding Centre','Rinchending Goenpa','Chukha Dzong']},
+  {id:4,name:'Samtse',dzong:'Samtse Dzong',region:'Western Bhutan',alt:'360 m',area:'1,439 km²',best:'November – February',img:'images/samtse.jpg',tags:['Subtropical','Wildlife','Cardamom Farms'],intro:"Samtse, tucked in Bhutan's southwestern corner bordering West Bengal, is one of the country's most ecologically rich and least-touristed districts.",desc:"Known for subtropical forests, cardamom farms, and diverse wildlife, Samtse offers an authentic off-the-beaten-path experience. Cardamom is one of Bhutan's most important cash crops and Samtse produces a significant portion. The Khangkhu Wildlife Sanctuary protects important wildlife corridors connecting Bhutan to India.",attrs:['Khangkhu Wildlife Sanctuary','Samtse Dzong','Kalikhola Waterfalls','Cardamom Plantation Tours','Subtropical Rainforests','Dorokha Village']},
+  {id:5,name:'Punakha',dzong:'Punakha Dzong',region:'Western Bhutan',alt:'1,200 m',area:'1,132 km²',best:'Feb – May · Sep – Dec',img:'images/Punakha-Valley.webp',tags:['Former Capital','Scenic','Most Beautiful Dzong'],intro:"Travelling to Punakha is like getting in a time machine and going back to the 17th century. The Punakha Dzong, at the confluence of two rivers, is considered the most beautiful dzong in Bhutan.",desc:"Punakha served as Bhutan's first capital and remains the winter residence of the Je Khenpo (Chief Abbot). The Punakha Dzong, constructed where the Pho Chhu (Father River) and Mo Chhu (Mother River) meet, is a masterpiece of traditional architecture. The valley is lush with rice paddies and orange orchards. The eccentric Chimi Lhakhang — the Fertility Temple of Lama Drukpa Kunley — draws pilgrims from across Bhutan.",attrs:['Punakha Dzong','Chimi Lhakhang (Fertility Temple)','Dochula Pass & 108 Chortens','Mo Chhu River Rafting','Khamsum Yulley Namgyal Chorten','Punakha Suspension Bridge','Punakha Tshechu Festival']},
+  {id:6,name:'Wangdue Phodrang',dzong:'Wangdue Dzong',region:'Western Bhutan',alt:'1,300 m',area:'4,308 km²',best:'October – February',img:'images/Wangdue-Phodrang-Dzong.jpg',tags:['Phobjikha Valley','Black-Necked Cranes','Wildlife'],intro:"Wangdue Phodrang is home to the celebrated Phobjikha Valley — a glacial bowl where endangered black-necked cranes winter each year in one of Bhutan's most magical spectacles.",desc:"The Phobjikha Valley is a designated conservation area and one of Bhutan's most important wildlife sanctuaries. The Black-Necked Crane Festival in November celebrates the arrival of these endangered birds from Tibet. Gangtey Monastery, the largest Nyingmapa monastery in Bhutan, sits on a ridge overlooking the valley. The restored Wangdue Dzong commands a dramatic hilltop position at the junction of two rivers.",attrs:['Phobjikha Valley','Gangtey Goenpa Monastery','Black-Necked Crane Festival','Wangdue Phodrang Dzong','Gogona Village Trek','Rinchengang Village','Khewa Lhakhang']},
+  {id:7,name:'Dagana',dzong:'Dagana Dzong',region:'Western Bhutan',alt:'1,464 m',area:'1,742 km²',best:'October – April',img:'images/Dagana.jpg',tags:['Off-Beat','Weaving','Remote'],intro:"Dagana is a quiet, less-visited district with a dramatically perched dzong, traditional weaving communities, and subtropical biodiversity.",desc:"Dagana Dzong sits impressively on a forested ridge and was once a strategic fortress guarding trade routes. The district is known for traditional hand-woven textiles, warm rural communities, and diverse forests ranging from subtropical lowlands to temperate highlands. Very few tourists make it here, making it a genuine hidden gem.",attrs:['Dagana Dzong','Lhapa Lhakhang','Tshangkha Village','Traditional Weaving Communities','Subtropical Forests','Tseza Dzong Ruins']},
+  {id:8,name:'Gasa',dzong:'Gasa Dzong',region:'Northern Bhutan',alt:'2,850 m',area:'3,115 km²',best:'May – October',img:'images/gasa-dzong.jpg',tags:['Trekking','Snowman Trek','Hot Springs'],intro:"Located in northwest Bhutan bordering Tibet, Gasa is the gateway to some of the world's most legendary treks — including the mythical Snowman Trek through remote Lunana.",desc:"Gasa is Bhutan's most sparsely populated district with roughly three thousand people. The Gasa Dzong perches on an imposing mountain ledge above the Mochu river. The district's natural hot springs are famous for their therapeutic properties. Access to the Snowman Trek, one of the world's hardest treks, begins in Gasa. The landscapes here are among the most dramatic in all Bhutan.",attrs:['Gasa Dzong','Gasa Hot Springs','Snowman Trek Gateway','Laya Village & Festival','Lunana Region','Jomolhari Trek','Gasa Tshechu']},
+  {id:9,name:'Trongsa',dzong:'Trongsa Dzong',region:'Central Bhutan',alt:'2,180 m',area:'1,807 km²',best:'March – November',img:'images/trongsa-dzong.jpg',tags:['Royal History','Largest Dzong','Historic'],intro:"Situated in central Bhutan, Trongsa is the ancestral seat of Bhutan's Royal Family and home to the magnificent Trongsa Dzong — the largest and most strategically important dzong in the country.",desc:"Trongsa Dzong commands a spectacular position above the Mangde Chhu gorge and was the seat of power of the Wangchuck dynasty before they became the Royal Family. No traveler could historically cross from east to west Bhutan without passing through Trongsa. The Ta Dzong (watchtower) above the main dzong houses the superb Royal Heritage Museum tracing the Wangchuck lineage.",attrs:['Trongsa Dzong (largest in Bhutan)','Ta Dzong — Royal Heritage Museum','Chendebji Chorten','Mangde Chhu River Gorge','Kuenga Rabten Palace','Trongsa Tshechu']},
+  {id:10,name:'Sarpang',dzong:'Sarpang Dzong',region:'Southern Bhutan',alt:'280 m',area:'2,134 km²',best:'November – March',img:'images/Sarpang-Dzong.jpg',tags:['Royal Manas Park','UNESCO Wildlife','Safari'],intro:"Sarpang is home to the Royal Manas National Park — a UNESCO World Heritage Site and one of South Asia's most biodiverse wildlife sanctuaries.",desc:"The Royal Manas National Park covers a vast part of Sarpang and protects Bengal tigers, one-horned rhinos, Asian elephants, wild water buffalo, and hundreds of bird species. Gelephu, the district's main town, has a domestic airport and is developing as a major 'mindfulness city' — one of the most ambitious projects in Bhutan's history.",attrs:['Royal Manas National Park (UNESCO)','Gelephu Town & Airport','Wildlife Safari (tiger, rhino, elephant)','Sarpang Dzong','Mindfulness City Development Zone']},
+  {id:11,name:'Bumthang',dzong:'Jakar Dzong',region:'Central Bhutan',alt:'2,600 m',area:'2,706 km²',best:'March – October',img:'images/Bumthang-Dzong-.jpg',tags:['Spiritual Heartland','Ancient Temples','Cheese & Honey'],intro:"Myth and legacies of great Buddhist saints permeate Bumthang. Bhutan's spiritual heartland is a cluster of four sacred valleys filled with some of the oldest temples in the Himalayas.",desc:"Bumthang comprises four valleys — Chhokor, Tang, Ura, and Chhume — each with sacred sites and distinct character. The 7th-century Jambay Lhakhang and Kurjey Lhakhang (where Guru Rinpoche meditated) are among Bhutan's holiest sites. Bumthang is also famous for its Swiss-inspired cheese factory, honey orchards, the Red Panda Brewery, and the medieval Ura village.",attrs:["Jakar Dzong (Castle of the White Bird)",'Jambay Lhakhang (7th century)','Kurjey Lhakhang','Tamshing Lhakhang','Tang Valley & Ura Village','Swiss Farm Cheese Factory','Red Panda Brewery']},
+  {id:12,name:'Zhemgang',dzong:'Zhemgang Dzong',region:'Central Bhutan',alt:'1,900 m',area:'2,416 km²',best:'October – May',img:'images/zhemgang.jpg',tags:['Birdwatching','Golden Langurs','Remote'],intro:"Zhemgang is a remote, rugged district known for unique Brokpa semi-nomadic herders, the rare golden langur, and some of the finest birdwatching in Bhutan.",desc:"Zhemgang lies in the south-central region and its remote location has helped it retain ancient Bhutanese culture. The Phrumsengla National Park and Thrumshingla National Park protect vast expanses of forests. The golden langur — found only in a small region of Bhutan and northeastern India — is most easily spotted here. Over 300 bird species have been recorded.",attrs:['Zhemgang Dzong','Phrumsengla National Park','Golden Langur Sightings','Brokpa Semi-Nomadic Communities','Nangkor Village','Kheng Heritage Trail']},
+  {id:13,name:'Tsirang',dzong:'Damphu Dzong',region:'Southern Bhutan',alt:'1,480 m',area:'650 km²',best:'October – April',img:'images/tsiring.jpg',tags:['Citrus Orchards','Warm Climate','Agricultural'],intro:"Tsirang, one of Bhutan's smallest districts, charms visitors with its warm climate, rolling hills carpeted in citrus orchards, and traditional Lhotsham communities.",desc:"Tsirang's gentle landscape of orange and mandarin orchards interspersed with rice paddies makes it one of the most pleasant and agriculturally productive districts in Bhutan. The Damphu Tshechu festival is a vibrant celebration of local culture. The district is known for its diverse Lhotsham communities and accessible trekking through the mid-hills.",attrs:['Damphu Town & Dzong','Mandarin & Orange Orchards','Damphu Tshechu Festival','Rinchegang Village','Mid-Hills Walking Trails','Agricultural Estate Visits']},
+  {id:14,name:'Lhuntse',dzong:'Lhuntse Dzong',region:'Eastern Bhutan',alt:'1,400 m',area:'2,892 km²',best:'March – November',img:'images/lhuntse.jpg',tags:['Royal Ancestral Home','Kishuthara Weaving','Remote'],intro:"Lhuentse is the ancestral homeland of Bhutan's Royal Family, popularly known as Kurtoe Valley, renowned for its spectacular cliff-top dzong and exquisite Kishuthara silk weaving.",desc:"The Lhuntse Dzong, spectacularly perched on a rock above the Kuri Chhu river gorge, is one of the most dramatic fortresses in Bhutan. The district is famous for Kishuthara textiles — distinctive raw silk with intricate patterns unique to the region. The remote location has preserved extraordinary cultural traditions.",attrs:['Lhuntse Dzong (cliff-top)','Menbi Lhakhang','Kuri Chhu River','Kishuthara Weaving Villages','Khoma Weaving Village','Gangzur Village']},
+  {id:15,name:'Mongar',dzong:'Mongar Dzong',region:'Eastern Bhutan',alt:'1,600 m',area:'1,947 km²',best:'March – November',img:'images/mongar.jpg',tags:['Gateway East','Trans-Bhutan Trail','Bamboo Crafts'],intro:"A drive from Bumthang to Mongar passes through luscious rhododendron forests with spectacular mountain views. Mongar is the main hub and gateway to eastern Bhutan.",desc:"Mongar Dzong overlooks the clean and well-kept town. The nearby Drametse Monastery — a UNESCO Intangible Cultural Heritage site — is origin of the famous Drametse Nga Cham drum dance. Mongar sits on the Trans-Bhutan Trail and serves as a natural staging point for exploring the rich cultural landscape of the east.",attrs:['Mongar Dzong','Drametse Monastery (UNESCO)','Kori La Pass (2,394 m)','Sengor Village','Trans-Bhutan Trail','Drametse Nga Cham Dance']},
+  {id:16,name:'Pemagatshel',dzong:'Pemagatshel Dzong',region:'Eastern Bhutan',alt:'1,900 m',area:'832 km²',best:'March – November',img:'images/Pemagatshel.jpg',tags:['Peaceful','Pine Forests','Monasteries'],intro:"Pemagatshel, 'Blissful Land of the Lotus', is a small serene district in southeastern Bhutan known for pine forests and the remarkable Yongla Goenpa monastery complex.",desc:"Yongla Goenpa, clinging to a dramatic forested hillside, is one of the most visually stunning monastery complexes in eastern Bhutan. The district's small size, peaceful atmosphere, and authentic traditional lifestyle make it a rewarding detour. Pemagatshel is also known for traditional Kishuthara weaving and bamboo crafts.",attrs:['Yongla Goenpa Monastery','Pemagatshel Dzong','Khar Monastery','Dechenling Monastery','Pine & Fir Forests','Chongshing Village']},
+  {id:17,name:'Trashiyangtse',dzong:'Trashiyangtse Dzong',region:'Eastern Bhutan',alt:'1,750 m',area:'1,437 km²',best:'October – March',img:'images/trashiyangtse-copy.jpg',tags:['Chorten Kora','Black-Necked Cranes','Wooden Crafts'],intro:"Located in far eastern Bhutan, Trashiyangtse is rarely touched by modernization. The great Chorten Kora stupa and Gomphu Kora monastery rest here.",desc:"The Chorten Kora, modelled after Nepal's Bodnath, is the site of a unique festival where Arunachali people from India cross the border to circumambulate the stupa. The Bumdeling Wildlife Sanctuary is a critical wintering ground for the endangered black-necked crane. The district is celebrated for its dappa — traditional wooden bowls crafted by expert artisans.",attrs:['Chorten Kora Stupa','Gomphu Kora Monastery','Bumdeling Wildlife Sanctuary','Trashiyangtse Dzong','Black-Necked Crane Festival','Wooden Craft Artisans']},
+  {id:18,name:'Trashigang',dzong:'Trashigang Dzong',region:'Eastern Bhutan',alt:'1,150 m',area:'2,195 km²',best:'March – November',img:'images/Trashigang-Dzong.jpg',tags:['Cultural Capital East','Brokpa People','Merak-Sakteng'],intro:"Trashigang lies in the extreme eastern part of Bhutan and is the cultural capital of the east, home to the spectacular Trashigang Dzong perched above a dramatic river gorge.",desc:"Trashigang is the largest district by population in eastern Bhutan. The remote villages of Merak and Sakteng, home of the semi-nomadic Brokpa people who wear distinctive yak-felt hats, offer one of the most culturally unique experiences in Bhutan. The Rangjung Monastery is a significant center of Buddhist learning.",attrs:['Trashigang Dzong','Merak Village (Brokpa Community)','Sakteng Wildlife Sanctuary','Rangjung Monastery','Drangme Chhu River','Trashigang Tshechu']},
+  {id:19,name:'Samdrup Jongkhar',dzong:'Samdrup Jongkhar Dzong',region:'Eastern Bhutan',alt:'200 m',area:'1,887 km²',best:'October – March',img:'images/samdrup-jonkhar-bhutan.jpg',tags:['Border Town','Gateway East','Subtropical'],intro:"Sharing a border with the Indian state of Assam, Samdrup Jongkhar is the eastern gateway to Bhutan — a vibrant border town with swift access from India's northeast.",desc:"The drive north from Samdrup Jongkhar through the Trashigang highway traverses dramatic gorges, waterfalls, and dense forests — one of the most scenic roads in all of Bhutan. The Zangtopelri Lhakhang near town is a beautifully painted temple. The district spans from tropical lowlands at the border to high mountain ridgelines in the north.",attrs:['Samdrup Jongkhar Border Gate','Zangtopelri Lhakhang','Deothang Town','Scenic Highway through Gorges','Subtropical Forests','Samdrup Jongkhar Dzong']}
+];
+
+/* RENDER CARDS */
+function render(){
+  const g=document.getElementById('dg');
+  g.innerHTML=D.map((d,i)=>`
+    <div class="dc fade-in" data-id="${d.id}" style="transition-delay:${(i%3)*80}ms">
+      <div class="dc-img">
+        <img src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.style.background='#f0ede8'"/>
+        <div class="dc-ov"></div>
+        <span class="dc-region">${d.region}</span>
+        <span class="dc-num">${String(d.id+1).padStart(2,'0')}</span>
+        <div class="dc-name"><h3>${d.name}</h3></div>
+      </div>
+      <div class="dc-body">
+        <p class="dc-desc">${d.intro.substring(0,140)}…</p>
+        <div class="dc-foot">
+          <div class="dc-tags">${d.tags.slice(0,2).map(t=>`<span class="dc-tag">${t}</span>`).join('')}</div>
+          <button class="dc-btn" data-id="${d.id}">Explore →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  g.querySelectorAll('.dc,.dc-btn').forEach(el=>{
+    el.addEventListener('click',e=>{
+      e.stopPropagation();
+      openM(parseInt(el.dataset.id??el.closest('.dc').dataset.id));
+    });
+  });
+  obs();
+}
+
+/* MODAL */
+function openM(id){
+  const d=D[id];if(!d)return;
+  document.getElementById('mb').innerHTML=`
+    <div class="m-hero"><img src="${d.img}" alt="${d.name}" onerror="this.style.background='#f0ede8'"/>
+      <div class="m-hero-ov"></div>
+      <div class="m-hero-title"><p>${d.region} · ${d.dzong}</p><h2>${d.name}</h2></div>
+    </div>
+    <div class="m-body">
+      <div class="m-stats">
+        <div class="m-stat"><span>Altitude</span><strong>${d.alt}</strong></div>
+        <div class="m-stat"><span>Area</span><strong>${d.area}</strong></div>
+        <div class="m-stat"><span>Best Time</span><strong>${d.best}</strong></div>
+      </div>
+      <h3 class="m-sec">About ${d.name}</h3>
+      <p class="m-desc">${d.desc}</p>
+      <h3 class="m-sec">Top Attractions</h3>
+      <div class="m-attrs">${d.attrs.map(a=>`<div class="m-attr"><i class="fa-solid fa-location-dot"></i><span>${a}</span></div>`).join('')}</div>
+      <div class="m-cta">
+        <a href="index.html#contact" class="btn-bk" onclick="closeM()"><i class="fa-solid fa-paper-plane"></i> Plan a Trip Here</a>
+        <button class="btn-cl" onclick="closeM()"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+    </div>`;
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+window.openM=openM;
+function closeM(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';}
+window.closeM=closeM;
+document.getElementById('mc').addEventListener('click',closeM);
+document.getElementById('mo').addEventListener('click',e=>{if(e.target===document.getElementById('mo'))closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+
+/* SCROLL */
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  btt.classList.toggle('show',scrollY>400);
+  document.getElementById('header').classList.toggle('scrolled',scrollY>60);
+});
+btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* MOBILE NAV */
+const burger=document.getElementById('burger'),mo2=document.getElementById('mobOverlay'),mc2=document.getElementById('mobClose');
+const openB=()=>{burger.classList.add('open');mo2.classList.add('open');document.body.style.overflow='hidden'};
+const closeB=()=>{burger.classList.remove('open');mo2.classList.remove('open');document.body.style.overflow=''};
+burger.addEventListener('click',openB);mc2.addEventListener('click',closeB);
+mo2.addEventListener('click',e=>{if(e.target===mo2)closeB()});
+document.querySelectorAll('.mob-links a,.mob-cta').forEach(a=>a.addEventListener('click',closeB));
+
+/* FADE */
+function obs(){
+  const o=new IntersectionObserver((en,ob)=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ob.unobserve(e.target);}});},{threshold:0.08});
+  document.querySelectorAll('.fade-in:not(.obs)').forEach(el=>{el.classList.add('obs');o.observe(el);});
+}
+render();setTimeout(obs,80);
+</script>
+</body>
+</html>

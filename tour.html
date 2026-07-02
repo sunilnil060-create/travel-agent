@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tour Packages — Ridge & Valley Bhutan Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --black:#0a0a0a;--black-2:#111111;--black-3:#1a1a1a;--dark:#222222;
+      --mid:#555555;--muted:#888888;--light:#cccccc;--border:#e8e8e8;
+      --off-white:#f5f5f5;--white:#ffffff;
+      --r:8px;--r-lg:16px;--r-xl:24px;
+      --shadow:0 20px 60px rgba(0,0,0,0.12);--shadow-sm:0 4px 20px rgba(0,0,0,0.07);
+      --t:0.3s cubic-bezier(0.4,0,0.2,1);
+      --ff-display:'Playfair Display',Georgia,serif;
+      --ff-body:'Outfit',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;font-size:16px;}
+    body{font-family:var(--ff-body);background:var(--white);color:var(--black);line-height:1.7;overflow-x:hidden;}
+    img{max-width:100%;display:block;}
+    a{text-decoration:none;color:inherit;}
+    ul{list-style:none;}
+    button{cursor:pointer;border:none;background:none;font-family:inherit;}
+    input,select,textarea{font-family:inherit;}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+
+    /* HEADER */
+    #header{position:fixed;top:0;left:0;right:0;z-index:900;padding:16px 0;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(0,0,0,0.06);transition:var(--t);}
+    #header.scrolled{padding:12px 0;box-shadow:0 4px 28px rgba(0,0,0,0.09);}
+    .hdr-inner{max-width:1160px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:40px;}
+    .logo{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+    .logo-mark{font-family:var(--ff-display);font-size:1.3rem;font-weight:700;color:var(--white);line-height:1;width:40px;height:40px;background:var(--black);display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0;}
+    .logo-mark em{font-style:italic;font-weight:400;font-size:1rem;}
+    .logo-text{display:flex;flex-direction:column;line-height:1;}
+    .logo-name{font-family:var(--ff-display);font-size:1.1rem;font-weight:500;color:var(--black);letter-spacing:0.01em;}
+    .logo-tag{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+    .nav{display:flex;align-items:center;gap:36px;margin:0 auto;}
+    .nav-a{font-size:0.82rem;font-weight:400;letter-spacing:0.04em;color:var(--mid);position:relative;transition:color 0.25s;}
+    .nav-a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--black);transition:width 0.3s ease;}
+    .nav-a:hover,.nav-a.active{color:var(--black);}
+    .nav-a:hover::after,.nav-a.active::after{width:100%;}
+    .hdr-right{display:flex;align-items:center;gap:16px;flex-shrink:0;}
+    .hdr-btn{padding:9px 22px;background:var(--black);color:var(--white);font-size:0.8rem;font-weight:600;letter-spacing:0.03em;border-radius:var(--r);border:1.5px solid var(--black);transition:var(--t);}
+    .hdr-btn:hover{background:var(--dark);}
+    .burger{display:none;flex-direction:column;gap:5px;padding:4px;}
+    .burger span{display:block;width:22px;height:1.5px;background:var(--black);border-radius:2px;transition:var(--t);}
+
+    /* MOBILE NAV */
+    .mob-overlay{display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,0.5);}
+    .mob-overlay.open{display:flex;justify-content:flex-end;}
+    .mob-nav{width:min(300px,88vw);background:var(--white);height:100%;padding:32px 28px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:-10px 0 40px rgba(0,0,0,0.1);}
+    .mob-overlay.open .mob-nav{transform:translateX(0);}
+    .mob-close{align-self:flex-end;width:36px;height:36px;border-radius:50%;background:var(--off-white);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:0.9rem;margin-bottom:32px;transition:var(--t);}
+    .mob-close:hover{background:var(--black);color:var(--white);}
+    .mob-logo{font-family:var(--ff-display);font-size:1.5rem;color:var(--black);margin-bottom:36px;}
+    .mob-links{display:flex;flex-direction:column;flex:1;}
+    .mob-links a{padding:15px 0;border-bottom:1px solid var(--border);color:var(--mid);font-size:0.97rem;transition:color 0.25s;}
+    .mob-links a:hover{color:var(--black);}
+    .mob-cta{display:block;margin-top:28px;padding:13px 20px;background:var(--black);color:var(--white);font-size:0.9rem;font-weight:600;border-radius:var(--r);text-align:center;}
+
+    /* PAGE HERO */
+    .page-hero{padding:140px 0 70px;background:var(--black);position:relative;overflow:hidden;}
+    .page-hero::before{content:'';position:absolute;inset:0;background:url('images/Jumolhaari-Base-Camp-Trek.jpg') center/cover;opacity:0.18;}
+    .page-hero-inner{position:relative;z-index:2;text-align:center;}
+    .ph-breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+    .ph-breadcrumb a{color:rgba(255,255,255,0.4);transition:color 0.2s;}
+    .ph-breadcrumb a:hover{color:rgba(255,255,255,0.8);}
+    .ph-breadcrumb i{font-size:0.55rem;}
+    .ph-label{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:14px;display:block;}
+    .ph-title{font-family:var(--ff-display);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:400;color:var(--white);line-height:1.1;margin-bottom:16px;}
+    .ph-title em{font-style:italic;}
+    .ph-desc{color:rgba(255,255,255,0.5);font-size:0.95rem;max-width:480px;margin:0 auto;}
+
+    /* SEARCH BAR */
+    .search-section{background:var(--white);padding:0;position:relative;z-index:10;}
+    .search-bar{background:var(--white);border-radius:var(--r-xl);box-shadow:0 8px 48px rgba(0,0,0,0.13);border:1px solid var(--border);padding:28px 32px;margin-top:-40px;position:relative;}
+    .search-bar h3{font-family:var(--ff-display);font-size:1.1rem;font-weight:500;color:var(--black);margin-bottom:20px;}
+    .search-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:14px;align-items:end;}
+    .sg-field label{display:block;font-size:0.62rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+    .sg-field input,.sg-field select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--r);font-size:0.88rem;color:var(--black);background:var(--off-white);transition:border-color 0.25s;-webkit-appearance:none;appearance:none;}
+    .sg-field input:focus,.sg-field select:focus{outline:none;border-color:var(--black);box-shadow:0 0 0 3px rgba(0,0,0,0.06);}
+    .search-btn{padding:12px 28px;background:var(--black);color:var(--white);font-size:0.85rem;font-weight:600;border-radius:var(--r);border:1.5px solid var(--black);transition:var(--t);white-space:nowrap;display:flex;align-items:center;gap:8px;}
+    .search-btn:hover{background:var(--dark);}
+    .search-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center;}
+    .search-tags span{font-size:0.7rem;color:var(--muted);}
+    .stag{padding:5px 14px;border-radius:999px;font-size:0.75rem;color:var(--mid);border:1px solid var(--border);background:var(--white);transition:var(--t);cursor:pointer;}
+    .stag:hover,.stag.active{background:var(--black);border-color:var(--black);color:var(--white);}
+
+    /* MAIN CONTENT */
+    .tours-page{padding:60px 0 96px;}
+    .tp-layout{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start;}
+
+    /* SIDEBAR */
+    .sidebar{position:sticky;top:100px;}
+    .sb-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;margin-bottom:16px;}
+    .sb-title{font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--black);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+    .sb-options{display:flex;flex-direction:column;gap:10px;}
+    .sb-opt{display:flex;align-items:center;gap:10px;cursor:pointer;}
+    .sb-opt input[type=checkbox]{width:16px;height:16px;accent-color:var(--black);cursor:pointer;flex-shrink:0;}
+    .sb-opt label{font-size:0.84rem;color:var(--mid);cursor:pointer;transition:color 0.2s;}
+    .sb-opt:hover label{color:var(--black);}
+    .sb-opt .sb-count{margin-left:auto;font-size:0.7rem;color:var(--muted);background:var(--off-white);padding:2px 8px;border-radius:999px;}
+    .price-range{display:flex;flex-direction:column;gap:10px;}
+    .price-slider{width:100%;accent-color:var(--black);cursor:pointer;}
+    .price-vals{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);}
+    .duration-btns{display:flex;flex-wrap:wrap;gap:7px;}
+    .dur-btn{padding:6px 14px;border-radius:999px;font-size:0.75rem;color:var(--mid);border:1px solid var(--border);background:var(--white);transition:var(--t);cursor:pointer;}
+    .dur-btn.active,.dur-btn:hover{background:var(--black);border-color:var(--black);color:var(--white);}
+    .clear-filters{width:100%;padding:10px;border:1.5px solid var(--border);border-radius:var(--r);font-size:0.8rem;color:var(--muted);transition:var(--t);}
+    .clear-filters:hover{border-color:var(--black);color:var(--black);}
+
+    /* TOURS MAIN */
+    
+    .tm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+    .tm-count{font-size:0.85rem;color:var(--muted);}
+    .tm-count strong{color:var(--black);}
+    .tm-sort{display:flex;align-items:center;gap:10px;}
+    .tm-sort label{font-size:0.78rem;color:var(--muted);}
+    .tm-sort select{padding:8px 14px;border:1.5px solid var(--border);border-radius:var(--r);font-size:0.82rem;color:var(--black);background:var(--white);-webkit-appearance:none;appearance:none;cursor:pointer;}
+    .view-toggle{display:flex;gap:4px;}
+    .vt-btn{width:34px;height:34px;border-radius:var(--r);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--muted);transition:var(--t);}
+    .vt-btn.active,.vt-btn:hover{background:var(--black);border-color:var(--black);color:var(--white);}
+
+    /* TOURS GRID */
+    .tg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+    .tg-grid.list-view{grid-template-columns:1fr;}
+
+    .tour-card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);overflow:hidden;transition:var(--t);cursor:pointer;opacity:0;transform:translateY(22px);animation:fadeUp 0.5s ease forwards;}
+    .tour-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent;}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+    .tc-img{position:relative;height:200px;overflow:hidden;background:var(--off-white);}
+    .tc-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;filter:grayscale(20%);}
+    .tour-card:hover .tc-img img{transform:scale(1.07);filter:grayscale(0%);}
+    .tc-badge{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:4px;font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:var(--black);color:var(--white);}
+    .tc-badge.festival{background:#8b4513;}
+    .tc-badge.adventure{background:#1a3a2a;}
+    .tc-badge.trekking{background:#2c3e50;}
+    .tc-fav{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;color:#bbb;font-size:0.8rem;transition:var(--t);}
+    .tc-fav:hover,.tc-fav.liked{color:#c0392b;background:var(--white);}
+    .tc-rating-badge{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);color:var(--white);padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:600;display:flex;align-items:center;gap:4px;}
+    .tc-rating-badge i{color:#f1c40f;font-size:0.65rem;}
+    .tc-body{padding:18px;}
+    .tc-type{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;font-weight:600;margin-bottom:6px;}
+    .tc-body h3{font-family:var(--ff-display);font-size:1.15rem;color:var(--black);font-weight:500;margin-bottom:8px;line-height:1.25;}
+    .tc-body p{font-size:0.83rem;color:var(--mid);line-height:1.6;margin-bottom:14px;}
+    .tc-meta{display:flex;align-items:center;gap:14px;font-size:0.75rem;flex-wrap:wrap;margin-bottom:14px;}
+    .tc-meta span{display:flex;align-items:center;gap:4px;color:var(--muted);}
+    .tc-meta i{color:var(--dark);font-size:0.7rem;}
+    .tc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);}
+    .tc-price small{font-size:0.68rem;color:var(--muted);display:block;}
+    .tc-price strong{font-family:var(--ff-display);font-size:1.35rem;color:var(--black);line-height:1;}
+    .tc-book{padding:9px 18px;background:var(--black);color:var(--white);font-size:0.78rem;font-weight:600;border-radius:var(--r);border:1.5px solid var(--black);transition:var(--t);}
+    .tc-book:hover{background:transparent;color:var(--black);}
+
+    /* LIST VIEW CARD */
+    .tg-grid.list-view .tour-card{display:grid;grid-template-columns:260px 1fr;}
+    .tg-grid.list-view .tc-img{height:100%;min-height:180px;}
+    .tg-grid.list-view .tour-card:hover{transform:translateY(-4px);}
+
+    /* NO RESULTS */
+    .no-results{text-align:center;padding:60px 20px;color:var(--muted);}
+    .no-results i{font-size:2.5rem;margin-bottom:16px;display:block;}
+    .no-results h3{font-family:var(--ff-display);font-size:1.3rem;color:var(--black);margin-bottom:8px;}
+
+    /* PAGINATION */
+    .pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:48px;}
+    .pg-btn{width:38px;height:38px;border-radius:var(--r);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.82rem;color:var(--mid);transition:var(--t);}
+    .pg-btn.active,.pg-btn:hover{background:var(--black);border-color:var(--black);color:var(--white);}
+    .pg-btn.prev,.pg-btn.next{width:auto;padding:0 14px;gap:6px;font-size:0.78rem;}
+
+    /* MODAL */
+    .modal-box{background:var(--white);border-radius:var(--r-xl);width:100%;max-width:1180px;height:100%;max-height:92vh;overflow:hidden;display:flex;flex-direction:column;position:relative;transform:scale(0.96) translateY(14px);transition:var(--t);}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0);}
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(10,10,10,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:var(--t);}
+.modal-overlay.open{opacity:1;visibility:visible;}
+.modal-close{position:absolute;top:18px;right:18px;z-index:30;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.95);color:var(--black);display:flex;align-items:center;justify-content:center;font-size:0.9rem;box-shadow:0 4px 16px rgba(0,0,0,0.15);transition:var(--t);}
+.modal-close:hover{background:var(--black);color:var(--white);}
+#modalBody{flex:1;overflow-y:auto;}
+.mt-gallery{position:relative;height:340px;overflow:hidden;background:var(--off-white);}
+.mt-gallery img{width:100%;height:100%;object-fit:cover;}
+.mt-gallery-nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;pointer-events:none;}
+.mt-gallery-nav button{pointer-events:all;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.85);color:var(--black);display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.mt-gallery-nav button:hover{background:var(--white);}
+.mt-gallery-tag{position:absolute;bottom:16px;left:24px;background:rgba(10,10,10,0.7);color:var(--white);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;}
+.mt-head{padding:26px 32px 0;}
+.mt-type{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin-bottom:8px;}
+.mt-head h2{font-family:var(--ff-display);font-size:1.9rem;font-weight:500;color:var(--black);margin-bottom:10px;}
+.mt-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
+.mt-meta span{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--mid);}
+.mt-meta i{color:var(--black);font-size:0.75rem;}
+.mt-tabs{display:flex;gap:4px;margin:22px 32px 0;border-bottom:1px solid var(--border);}
+.mt-tab{padding:12px 18px;font-size:0.85rem;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:var(--t);}
+.mt-tab.active,.mt-tab:hover{color:var(--black);border-bottom-color:var(--black);}
+.mt-body{display:grid;grid-template-columns:1fr 320px;gap:40px;padding:28px 32px 40px;align-items:start;}
+.mt-panel{display:none;}
+.mt-panel.active{display:block;}
+.mt-panel h4{font-family:var(--ff-display);font-size:1.15rem;font-weight:500;color:var(--black);margin:22px 0 10px;}
+.mt-panel h4:first-child{margin-top:0;}
+.mt-panel p{font-size:0.9rem;color:var(--mid);line-height:1.75;margin-bottom:12px;}
+.mt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.mt-chips span{background:var(--off-white);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:0.78rem;color:var(--dark);}
+.mt-day{border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:12px;overflow:hidden;}
+.mt-day-head{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;background:var(--off-white);}
+.mt-day-num{font-family:var(--ff-display);font-style:italic;font-size:0.85rem;color:var(--white);background:var(--black);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mt-day-head strong{font-size:0.92rem;color:var(--black);flex:1;}
+.mt-day-head i{color:var(--muted);font-size:0.8rem;transition:transform 0.25s;}
+.mt-day.open .mt-day-head i{transform:rotate(180deg);}
+.mt-day-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
+.mt-day.open .mt-day-body{max-height:900px;}
+.mt-day-inner{padding:4px 18px 20px;}
+.mt-day-inner p{font-size:0.85rem;}
+.mt-day-inner .mt-label{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:600;margin:12px 0 6px;}
+.mt-panel ul{margin:0 0 16px;padding-left:0;list-style:none;}
+.mt-panel ul li{position:relative;padding-left:20px;font-size:0.88rem;color:var(--mid);line-height:1.6;margin-bottom:8px;}
+.mt-panel ul li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--black);}
+.mt-side{position:sticky;top:0;border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;background:var(--off-white);}
+.mt-price-label{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);}
+.mt-price{font-family:var(--ff-display);font-size:2rem;color:var(--black);margin:4px 0 2px;}
+.mt-price small{font-size:0.8rem;font-weight:400;color:var(--muted);}
+.mt-price-note{font-size:0.75rem;color:var(--muted);margin-bottom:18px;}
+.mt-book-btn{display:block;width:100%;text-align:center;background:var(--black);color:var(--white);padding:13px;border-radius:var(--r);font-weight:600;font-size:0.88rem;margin-bottom:22px;transition:var(--t);}
+.mt-book-btn:hover{background:var(--dark);}
+.mt-side h5{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--black);margin:18px 0 10px;}
+.mt-side h5:first-of-type{margin-top:0;}
+.mt-side ul{list-style:none;margin:0;padding:0;}
+.mt-side ul li{display:flex;gap:8px;font-size:0.82rem;color:var(--mid);margin-bottom:8px;line-height:1.5;}
+.mt-side ul.mt-yes li i{color:#2e7d52;font-size:0.8rem;margin-top:2px;}
+.mt-side ul.mt-no li i{color:#c0392b;font-size:0.8rem;margin-top:2px;}
+@media(max-width:900px){.mt-body{grid-template-columns:1fr;}.mt-side{position:static;}}
+@media(max-width:768px){.modal-overlay{padding:0;align-items:flex-end;}.modal-box{max-width:100%;height:100%;max-height:100%;border-radius:0;}.mt-gallery{height:220px;}.mt-head,.mt-tabs,.mt-body{padding-left:20px;padding-right:20px;}.mt-head h2{font-size:1.5rem;}}
+
+    /* BACK TO TOP */
+    .btt{position:fixed;bottom:28px;right:28px;z-index:400;width:44px;height:44px;border-radius:50%;background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.85rem;box-shadow:0 4px 16px rgba(0,0,0,0.2);opacity:0;visibility:hidden;transform:translateY(10px);transition:var(--t);}
+    .btt.show{opacity:1;visibility:visible;transform:translateY(0);}
+    .btt:hover{background:var(--dark);transform:translateY(-3px);}
+
+    /* FOOTER */
+    .footer{background:var(--black-2);padding:72px 0 0;}
+    .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,0.06);}
+    .footer-logo{font-family:var(--ff-display);font-size:1.4rem;color:var(--white);display:block;margin-bottom:14px;}
+    .ft-brand p{color:rgba(255,255,255,0.35);font-size:0.82rem;line-height:1.7;max-width:260px;margin-bottom:22px;}
+    .ft-socials{display:flex;gap:8px;}
+    .ft-socials a{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:rgba(255,255,255,0.35);transition:var(--t);}
+    .ft-socials a:hover{background:var(--white);color:var(--black);}
+    .ft-col h5{color:var(--white);font-size:0.82rem;font-weight:600;margin-bottom:18px;letter-spacing:0.04em;}
+    .ft-col ul{display:flex;flex-direction:column;gap:10px;}
+    .ft-col ul a{color:rgba(255,255,255,0.35);font-size:0.8rem;transition:color 0.25s;}
+    .ft-col ul a:hover{color:rgba(255,255,255,0.8);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:22px 0;flex-wrap:wrap;gap:10px;}
+    .footer-bottom p{color:rgba(255,255,255,0.2);font-size:0.75rem;}
+    .fb-links{display:flex;gap:20px;}
+    .fb-links a{color:rgba(255,255,255,0.2);font-size:0.75rem;transition:color 0.25s;}
+    .fb-links a:hover{color:rgba(255,255,255,0.6);}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){.tp-layout{grid-template-columns:1fr;}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}.tg-grid{grid-template-columns:1fr;}.footer-top{grid-template-columns:1fr 1fr;gap:36px;}}
+    @media(max-width:768px){.nav,.hdr-btn{display:none;}.burger{display:flex;}.wrap{padding:0 20px;}.search-grid{grid-template-columns:1fr 1fr;}.tg-grid.list-view .tour-card{grid-template-columns:1fr;}.footer-top{grid-template-columns:1fr;gap:28px;}.footer-bottom{flex-direction:column;text-align:center;}}
+    @media(max-width:520px){.search-grid{grid-template-columns:1fr;}.modal-grid{grid-template-columns:1fr;}.sidebar{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="hdr-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">R<em>&</em>V</span>
+        <div class="logo-text">
+          <span class="logo-name">Ridge & Valley</span>
+          <span class="logo-tag">Bhutan Travel</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-a">Home</a>
+        <a href="tours.html" class="nav-a active">Tours</a>
+        <a href="index.html#destinations" class="nav-a">Places</a>
+        <a href="index.html#cars" class="nav-a">Car Hire</a>
+        <a href="travel-guide.html" class="nav-a">Travel Guide</a>
+        <a href="index.html#contact" class="nav-a">Contact</a>
+      </nav>
+      <div class="hdr-right">
+        <a href="index.html#contact" class="hdr-btn">Plan My Trip</a>
+        <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mob-overlay" id="mobOverlay">
+    <div class="mob-nav" id="mobNav">
+      <button class="mob-close" id="mobClose"><i class="fa-solid fa-xmark"></i></button>
+      <div class="mob-logo">Ridge & Valley</div>
+      <nav class="mob-links">
+        <a href="index.html">Home</a>
+        <a href="tours.html">Tours</a>
+        <a href="index.html#destinations">Places</a>
+        <a href="index.html#cars">Car Hire</a>
+        <a href="travel-guide.html">Travel Guide</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a href="index.html#contact" class="mob-cta">Plan My Trip →</a>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="wrap page-hero-inner">
+      <div class="ph-breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Tour Packages</span>
+      </div>
+      <span class="ph-label">All-Inclusive Packages</span>
+      <h1 class="ph-title">Bhutan <em>Tour</em> Packages</h1>
+      <p class="ph-desc">Hotel, meals, licensed guide, private car & SDF — every detail handled for you.</p>
+    </div>
+  </section>
+
+  <!-- SEARCH BAR -->
+  <div class="search-section">
+    <div class="wrap">
+      <div class="search-bar">
+        <h3>Search Tour Packages</h3>
+        <div class="search-grid">
+          <div class="sg-field">
+            <label>Destination</label>
+            <select id="searchDest">
+              <option value="">All Destinations</option>
+              <option>Paro</option><option>Thimphu</option><option>Punakha</option>
+              <option>Bumthang</option><option>Phobjikha</option><option>Haa Valley</option>
+            </select>
+          </div>
+          <div class="sg-field">
+            <label>Tour Type</label>
+            <select id="searchType">
+              <option value="">All Types</option>
+              <option value="cultural">Cultural</option>
+              <option value="adventure">Adventure</option>
+              <option value="festival">Festival</option>
+              <option value="trekking">Trekking</option>
+            </select>
+          </div>
+          <div class="sg-field">
+            <label>Month of Travel</label>
+            <select id="searchMonth">
+              <option value="">Any Month</option>
+              <option>May 2026</option><option>June 2026</option><option>July 2026</option>
+              <option>August 2026</option><option>September 2026</option><option>October 2026</option>
+              <option>November 2026</option><option>December 2026</option>
+            </select>
+          </div>
+          <div class="sg-field">
+            <label>Group Size</label>
+            <select id="searchGroup">
+              <option value="">Any Size</option>
+              <option>1–2 People</option><option>3–5 People</option>
+              <option>6–10 People</option><option>10+ People</option>
+            </select>
+          </div>
+          <button class="search-btn" id="searchBtn">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </div>
+        <div class="search-tags">
+          <span>Popular:</span>
+          <button class="stag active" data-f="all">All Tours</button>
+          <button class="stag" data-f="cultural">Cultural</button>
+          <button class="stag" data-f="adventure">Adventure</button>
+          <button class="stag" data-f="festival">Festival</button>
+          <button class="stag" data-f="trekking">Trekking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOURS PAGE -->
+  <section class="tours-page">
+    <div class="wrap">
+      <div class="tp-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div class="sb-card">
+            <div class="sb-title">Tour Type</div>
+            <div class="sb-options">
+              <div class="sb-opt"><input type="checkbox" id="cb-cultural" value="cultural"><label for="cb-cultural">Cultural Tours</label><span class="sb-count">3</span></div>
+              <div class="sb-opt"><input type="checkbox" id="cb-adventure" value="adventure"><label for="cb-adventure">Adventure</label><span class="sb-count">1</span></div>
+              <div class="sb-opt"><input type="checkbox" id="cb-festival" value="festival"><label for="cb-festival">Festival Tours</label><span class="sb-count">1</span></div>
+              <div class="sb-opt"><input type="checkbox" id="cb-trekking" value="trekking"><label for="cb-trekking">Trekking</label><span class="sb-count">1</span></div>
+            </div>
+          </div>
+          <div class="sb-card">
+            <div class="sb-title">Price Range (USD)</div>
+            <div class="price-range">
+              <input type="range" class="price-slider" id="priceRange" min="500" max="5000" value="5000" step="50">
+              <div class="price-vals"><span>$500</span><span id="priceVal">Up to $5,000</span></div>
+            </div>
+          </div>
+          <div class="sb-card">
+            <div class="sb-title">Duration</div>
+            <div class="duration-btns">
+              <button class="dur-btn active" data-days="all">All</button>
+              <button class="dur-btn" data-days="1-5">1–5 Days</button>
+              <button class="dur-btn" data-days="6-9">6–9 Days</button>
+              <button class="dur-btn" data-days="10+">10+ Days</button>
+            </div>
+          </div>
+          <div class="sb-card">
+            <div class="sb-title">Rating</div>
+            <div class="sb-options">
+              <div class="sb-opt"><input type="checkbox" id="cb-5star" value="5"><label for="cb-5star">⭐⭐⭐⭐⭐ 5.0</label></div>
+              <div class="sb-opt"><input type="checkbox" id="cb-4star" value="4"><label for="cb-4star">⭐⭐⭐⭐ 4.5+</label></div>
+            </div>
+          </div>
+          <button class="clear-filters" id="clearFilters">Clear All Filters</button>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="tours-main">
+          <div class="tm-top">
+            <p class="tm-count">Showing <strong id="tourCount">6</strong> tours</p>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+              <div class="tm-sort">
+                <label>Sort by:</label>
+                <select id="sortSelect">
+                  <option value="popular">Most Popular</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="duration">Duration</option>
+                  <option value="rating">Rating</option>
+                </select>
+              </div>
+              <div class="view-toggle">
+                <button class="vt-btn active" id="gridView" title="Grid View"><i class="fa-solid fa-grip"></i></button>
+                <button class="vt-btn" id="listView" title="List View"><i class="fa-solid fa-list"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tg-grid" id="toursGrid"></div>
+          <div class="no-results hidden" id="noResults">
+            <i class="fa-solid fa-binoculars"></i>
+            <h3>No tours found</h3>
+            <p>Try adjusting your filters or <button onclick="resetAll()" style="color:var(--black);font-weight:600;text-decoration:underline;cursor:pointer;">clear all filters</button></p>
+          </div>
+
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="ft-brand">
+          <a href="index.html" class="footer-logo">Ridge & Valley</a>
+          <p>Bhutan's trusted private tour and car service. Explore the Kingdom of Happiness with local expertise.</p>
+          <div class="ft-socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#"><i class="fa-brands fa-tripadvisor"></i></a>
+          </div>
+        </div>
+        <div class="ft-col"><h5>Discover</h5><ul>
+          <li><a href="tours.html">Tour Packages</a></li>
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#cars">Car Hire</a></li>
+          <li><a href="travel-guide.html">Travel Guide</a></li>
+        </ul></div>
+        <div class="ft-col"><h5>Top Routes</h5><ul>
+          <li><a href="#">Paro → Tiger's Nest</a></li>
+          <li><a href="#">Thimphu City Tour</a></li>
+          <li><a href="#">Punakha Dzong Drive</a></li>
+          <li><a href="#">Bumthang Circuit</a></li>
+        </ul></div>
+        <div class="ft-col"><h5>Travel Info</h5><ul>
+          <li><a href="travel-guide.html">Bhutan Visa Guide</a></li>
+          <li><a href="travel-guide.html">Best Time to Visit</a></li>
+          <li><a href="travel-guide.html">Festival Calendar</a></li>
+          <li><a href="travel-guide.html">FAQ</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Ridge & Valley. Licensed by Tourism Council of Bhutan.</p>
+        <div class="fb-links"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="btt" id="btt"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+  'use strict';
+  const TOURS = [
+    { id:1, type:'cultural', badge:'Popular', title:'Thimphu Highlights', desc:"Explore the capital city's Weekend Market, iconic Memorial Chorten, and the magnificent Tashichho Dzong.", img:'images/Parliament-Thimphu-Bhutan.jpg', days:5, nights:4, people:'Up to 8', rating:4.9, reviews:92, price:1350, includes:['Private Car & Guide','4-Star Hotels','All Meals','SDF & Visa Support'],
+      itinerary:[{day:'Day 1',title:'Arrival in Thimphu',desc:'Airport pickup, check-in, welcome dinner.'},{day:'Day 2',title:'Tashichho Dzong & Buddha Point',desc:'Morning fortress tour, panoramic Buddha Dordenma views.'},{day:'Day 3',title:'Weekend Market & Folk Heritage',desc:'Local market, crafts, cultural museum visit.'},{day:'Day 4',title:'Motithang Takin Reserve',desc:"Bhutan's national animal sanctuary and city overview."},{day:'Day 5',title:'Departure',desc:'Farewell breakfast and airport drop-off.'}]
+    },
+    { id:2, type:'cultural', badge:'Best Seller', title:'Punakha Valley Circuit', desc:'Punakha Dzong, Chimi Lhakhang Fertility Temple, and a scenic drive through Dochula Pass.', img:'images/25_Chimi_Lhakhang.jpg', days:6, nights:5, people:'Up to 10', rating:4.8, reviews:74, price:1640, includes:['Private Car & Driver-Guide','Boutique Hotels','Breakfast & Dinner','SDF Included'],
+      itinerary:[{day:'Day 1',title:'Thimphu Arrival',desc:'Airport pickup and Thimphu city orientation.'},{day:'Day 2',title:'Dochula Pass Drive',desc:'108 chortens at 3,100m, Himalayan views.'},{day:'Day 3',title:'Punakha Dzong',desc:"Bhutan's most beautiful fortress at the river confluence."},{day:'Day 4',title:'Chimi Lhakhang',desc:'Fertility temple walk through rice paddies.'},{day:'Day 5',title:'Local Farmhouse',desc:'Traditional farm lunch and weaving demonstration.'},{day:'Day 6',title:'Departure',desc:'Scenic drive back to Paro for departure.'}]
+    },
+    { id:3, type:'trekking', badge:'Adventure', title:'Jomolhari Trek', desc:'A legendary 12-day Himalayan trek to the base of Mount Jomolhari at 4,080m.', img:'images/Jumolhaari-Base-Camp-Trek.jpg', days:12, nights:11, people:'Up to 6', rating:4.9, reviews:48, price:4250, includes:['Expert Trek Guide','Camping Gear','All Meals on Trek','SDF & Permits'],
+      itinerary:[{day:'Day 1–2',title:'Paro to Shana',desc:'Trek begins along Paro Chhu river.'},{day:'Day 3–4',title:'Jangothang Base Camp',desc:'Spectacular views of Jomolhari peak.'},{day:'Day 5–6',title:'Lingshi Dzong',desc:'Remote fortress above the clouds.'},{day:'Day 7–9',title:'High Mountain Passes',desc:'Cross multiple passes above 4,500m.'},{day:'Day 10–12',title:'Return to Thimphu',desc:'Gradual descent and farewell dinner.'}]
+    },
+    { id:4, type:'festival', badge:'Seasonal', title:'Thimphu Tshechu Festival', desc:"Immerse yourself in Bhutan's most vibrant masked dance festival at Tashichho Dzong each autumn.", img:'images/thimphu-tshechu.jpg', days:6, nights:5, people:'Up to 12', rating:5.0, reviews:61, price:2140, includes:['Festival Tickets','Private Car & Guide','Premium Hotels','SDF Included'],
+      itinerary:[{day:'Day 1',title:'Paro Arrival',desc:'Airport welcome, drive to Thimphu.'},{day:'Day 2',title:'Tshechu Day 1',desc:'Morning mask dances, butter sculptures, giant thangka.'},{day:'Day 3',title:'Tshechu Day 2',desc:'Clown jesters, local food stalls, evening ceremonies.'},{day:'Day 4',title:'Tshechu Final Day',desc:'Grand finale with Guru Rinpoche dance.'},{day:'Day 5',title:'Paro Valley',desc:"Tiger's Nest monastery hike."},{day:'Day 6',title:'Departure',desc:'Airport farewell.'}]
+    },
+    { id:5, type:'cultural', badge:'New', title:'Bumthang Spiritual Valley', desc:"Journey to Bhutan's spiritual heartland — ancient temples, cheese farms, and honey orchards.", img:'images/Bumthang-Dzong-.jpg', days:8, nights:7, people:'Up to 8', rating:4.8, reviews:39, price:2580, includes:['Private Car & Guide','Heritage Farmhouses','Local Cuisine','SDF Included'],
+      itinerary:[{day:'Day 1–2',title:'Drive to Bumthang',desc:'Scenic 6-hour drive through mountain passes.'},{day:'Day 3',title:'Jakar Dzong',desc:"Bumthang's white fortress and surrounding villages."},{day:'Day 4',title:'Ancient Temples',desc:'Kurjey Lhakhang and Jambay Lhakhang temples.'},{day:'Day 5',title:'Cheese & Honey Farm',desc:"Switzerland of the East — Bhutan's famous farms."},{day:'Day 6–7',title:'Valley Exploration',desc:'Ura village, local markets and festivals.'},{day:'Day 8',title:'Return',desc:'Drive back to Paro for departure.'}]
+    },
+    { id:6, type:'adventure', badge:'Adventure', title:'Druk Path Trek', desc:'A challenging 5-day high-altitude trek connecting Paro and Thimphu through alpine meadows.', img:'images/Paro-Taktsang-1.jpg', days:7, nights:6, people:'Up to 8', rating:4.7, reviews:33, price:1890, includes:['Certified Trek Guide','Trekking Gear','Camping & Meals','SDF & Permits'],
+      itinerary:[{day:'Day 1',title:'Paro Arrival & Prep',desc:'Gear check, acclimatization walk.'},{day:'Day 2',title:'Trek Start: Paro',desc:'Begin trek to Jilila Pass at 3,400m.'},{day:'Day 3',title:'High Altitude Lakes',desc:'Alpine lakes above the treeline.'},{day:'Day 4',title:'Phajoding',desc:'Remote monastery with Himalayan panorama.'},{day:'Day 5',title:'Descent to Thimphu',desc:'Trail end at Motithang.'},{day:'Day 6',title:"Tiger's Nest",desc:'Optional Paro hike.'},{day:'Day 7',title:'Departure',desc:'Airport farewell.'}]
+    }
+  ];
+
+  let activeFilter = 'all';
+  let maxPrice = 5000;
+  let activeDuration = 'all';
+  let isListView = false;
+  const ITEMS_PER_PAGE = 6;
+  let currentPage = 1;
+
+  function getFilteredTours() {
+    let t = [...TOURS];
+    if (activeFilter !== 'all') t = t.filter(x => x.type === activeFilter);
+    t = t.filter(x => x.price <= maxPrice);
+    if (activeDuration !== 'all') {
+      if (activeDuration === '1-5') t = t.filter(x => x.days <= 5);
+      else if (activeDuration === '6-9') t = t.filter(x => x.days >= 6 && x.days <= 9);
+      else if (activeDuration === '10+') t = t.filter(x => x.days >= 10);
+    }
+    const sort = document.getElementById('sortSelect').value;
+    if (sort === 'price-asc') t.sort((a,b) => a.price - b.price);
+    else if (sort === 'price-desc') t.sort((a,b) => b.price - a.price);
+    else if (sort === 'duration') t.sort((a,b) => a.days - b.days);
+    else if (sort === 'rating') t.sort((a,b) => b.rating - a.rating);
+    return t;
+  }
+
+  function renderTours() {
+    const filtered = getFilteredTours();
+    const grid = document.getElementById('toursGrid');
+    const noRes = document.getElementById('noResults');
+    const count = document.getElementById('tourCount');
+    count.textContent = filtered.length;
+    if (filtered.length === 0) { grid.innerHTML=''; noRes.classList.remove('hidden'); renderPagination(0); return; }
+    noRes.classList.add('hidden');
+    const start = (currentPage-1)*ITEMS_PER_PAGE;
+    const page = filtered.slice(start, start+ITEMS_PER_PAGE);
+    grid.className = 'tg-grid' + (isListView ? ' list-view' : '');
+    grid.innerHTML = page.map((t,i) => `
+      <div class="tour-card" style="animation-delay:${i*80}ms" data-id="${t.id}">
+        <div class="tc-img">
+          <img src="${t.img}" alt="${t.title}" loading="lazy"/>
+          <span class="tc-badge ${t.type}">${t.badge}</span>
+          <button class="tc-fav" onclick="event.stopPropagation()"><i class="fa-regular fa-heart"></i></button>
+          <div class="tc-rating-badge"><i class="fa-solid fa-star"></i>${t.rating} (${t.reviews})</div>
+        </div>
+        <div class="tc-body">
+          <div class="tc-type">${t.type}</div>
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+          <div class="tc-meta">
+            <span><i class="fa-regular fa-calendar"></i> ${t.days}D / ${t.nights}N</span>
+            <span><i class="fa-solid fa-users"></i> ${t.people}</span>
+          </div>
+          <div class="tc-foot">
+            <div class="tc-price"><small>From</small><strong>US$ ${t.price.toLocaleString()}</strong></div>
+            <button class="tc-book" data-id="${t.id}">View Details</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.tour-card').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('.tc-fav')) return;
+        const id = parseInt(card.dataset.id);
+        openModal(TOURS.find(t => t.id === id));
+      });
+    });
+    grid.querySelectorAll('.tc-fav').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        btn.classList.toggle('liked');
+        btn.querySelector('i').className = btn.classList.contains('liked') ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+      });
+    });
+    renderPagination(filtered.length);
+  }
+
+  function renderPagination(total) {
+    const pages = Math.ceil(total / ITEMS_PER_PAGE);
+    const pg = document.getElementById('pagination');
+    if (pages <= 1) { pg.innerHTML=''; return; }
+    let html = `<button class="pg-btn prev" ${currentPage===1?'disabled':''} onclick="changePage(${currentPage-1})"><i class="fa-solid fa-arrow-left"></i> Prev</button>`;
+    for (let i=1;i<=pages;i++) html += `<button class="pg-btn ${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</button>`;
+    html += `<button class="pg-btn next" ${currentPage===pages?'disabled':''} onclick="changePage(${currentPage+1})">Next <i class="fa-solid fa-arrow-right"></i></button>`;
+    pg.innerHTML = html;
+  }
+  window.changePage = (p) => { currentPage=p; renderTours(); window.scrollTo({top:400,behavior:'smooth'}); };
+
+  // Tags
+  document.querySelectorAll('.stag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.stag').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.f;
+      currentPage = 1;
+      renderTours();
+    });
+  });
+
+  // Price range
+  document.getElementById('priceRange').addEventListener('input', function() {
+    maxPrice = parseInt(this.value);
+    document.getElementById('priceVal').textContent = 'Up to $' + maxPrice.toLocaleString();
+    currentPage = 1; renderTours();
+  });
+
+  // Duration
+  document.querySelectorAll('.dur-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeDuration = btn.dataset.days;
+      currentPage = 1; renderTours();
+    });
+  });
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', () => { currentPage=1; renderTours(); });
+
+  // View toggle
+  document.getElementById('gridView').addEventListener('click', () => {
+    isListView=false;
+    document.getElementById('gridView').classList.add('active');
+    document.getElementById('listView').classList.remove('active');
+    renderTours();
+  });
+  document.getElementById('listView').addEventListener('click', () => {
+    isListView=true;
+    document.getElementById('listView').classList.add('active');
+    document.getElementById('gridView').classList.remove('active');
+    renderTours();
+  });
+
+  // Clear filters
+  window.resetAll = function() {
+    activeFilter='all'; maxPrice=5000; activeDuration='all'; currentPage=1;
+    document.getElementById('priceRange').value=5000;
+    document.getElementById('priceVal').textContent='Up to $5,000';
+    document.querySelectorAll('.stag').forEach(b => b.classList.remove('active'));
+    document.querySelector('.stag[data-f="all"]').classList.add('active');
+    document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.dur-btn[data-days="all"]').classList.add('active');
+    document.querySelectorAll('.sb-opt input').forEach(cb => cb.checked=false);
+    renderTours();
+  };
+  document.getElementById('clearFilters').addEventListener('click', resetAll);
+
+  // Search button
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    const type = document.getElementById('searchType').value;
+    if (type) {
+      activeFilter = type;
+      document.querySelectorAll('.stag').forEach(b => b.classList.remove('active'));
+    }
+    currentPage = 1; renderTours();
+    document.getElementById('toursGrid').scrollIntoView({behavior:'smooth'});
+  });
+
+ // Modal
+function openModal(tour) {
+  if (!tour) return;
+
+  const dayHTML = tour.itinerary.map((d, i) => `
+    <div class="mt-day ${i === 0 ? 'open' : ''}">
+      <div class="mt-day-head">
+        <span class="mt-day-num">${i + 1}</span>
+        <strong>${d.day} — ${d.title}</strong>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="mt-day-body">
+        <div class="mt-day-inner">
+          <p>${d.desc}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const includesHTML = tour.includes.map(i =>
+    `<li><i class="fa-solid fa-circle-check"></i> ${i}</li>`
+  ).join('');
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="mt-gallery">
+      <img id="mtGalleryImg" src="${tour.img}" alt="${tour.title}"/>
+      <div class="mt-gallery-tag">${tour.title}</div>
+    </div>
+
+    <div class="mt-head">
+      <div class="mt-type">${tour.type}</div>
+      <h2>${tour.title}</h2>
+      <div class="mt-meta">
+        <span><i class="fa-regular fa-calendar"></i> ${tour.days} Days / ${tour.nights} Nights</span>
+        <span><i class="fa-solid fa-users"></i> ${tour.people}</span>
+        <span><i class="fa-solid fa-star"></i> ${tour.rating} (${tour.reviews} reviews)</span>
+      </div>
+    </div>
+
+    <div class="mt-tabs">
+      <button class="mt-tab active" data-tab="overview">Overview</button>
+      <button class="mt-tab" data-tab="itinerary">Itinerary</button>
+    </div>
+
+    <div class="mt-body">
+      <div class="mt-main">
+
+        <div class="mt-panel active" data-panel="overview">
+          <h4>Tour Overview</h4>
+          <p>${tour.desc}</p>
+          <h4>What's Included</h4>
+          <ul class="mt-yes">${includesHTML}</ul>
+        </div>
+
+        <div class="mt-panel" data-panel="itinerary">
+          <h4>Daily Itinerary — ${tour.title} (${tour.days} Days)</h4>
+          ${dayHTML}
+        </div>
+
+      </div>
+
+      <aside class="mt-side">
+        <div class="mt-price-label">From</div>
+        <div class="mt-price">US$ ${tour.price.toLocaleString()} <small>/ person</small></div>
+        <div class="mt-price-note">Per person, twin sharing</div>
+        <a href="index.html#contact" class="mt-book-btn" onclick="closeModal()">Book This Tour</a>
+        <h5>Included in this package</h5>
+        <ul class="mt-yes">${includesHTML}</ul>
+      </aside>
+    </div>
+  `;
+
+  // Tabs
+  document.querySelectorAll('.mt-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mt-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.mt-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.mt-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Itinerary accordion
+  document.querySelectorAll('.mt-day-head').forEach(head => {
+    head.addEventListener('click', () => head.closest('.mt-day').classList.toggle('open'));
+  });
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target===document.getElementById('modalOverlay')) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+  // Header
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY>60);
+    document.getElementById('btt').classList.toggle('show', window.scrollY>500);
+  });
+  document.getElementById('btt').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Burger
+  const burger=document.getElementById('burger'),mobOverlay=document.getElementById('mobOverlay'),mobClose=document.getElementById('mobClose');
+  const openMob=()=>{burger.classList.add('open');mobOverlay.classList.add('open');document.body.style.overflow='hidden';};
+  const closeMob=()=>{burger.classList.remove('open');mobOverlay.classList.remove('open');document.body.style.overflow='';};
+  burger.addEventListener('click',openMob);mobClose.addEventListener('click',closeMob);
+  mobOverlay.addEventListener('click',e=>{if(e.target===mobOverlay)closeMob();});
+  document.querySelectorAll('.mob-links a,.mob-cta').forEach(a=>a.addEventListener('click',closeMob));
+
+  renderTours();
+  </script>
+</body>
+</html>
